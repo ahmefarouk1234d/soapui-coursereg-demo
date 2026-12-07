@@ -15,6 +15,11 @@ The repository holds:
 
 ## Reproduce the demo in under 15 minutes
 
+```bash
+git clone https://github.com/ahmefarouk1234d/soapui-coursereg-demo.git
+cd soapui-coursereg-demo
+```
+
 ### 1. Install the prerequisites (about 8 minutes)
 
 | What | Version | Where |
