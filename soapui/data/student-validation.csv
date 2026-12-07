@@ -1,0 +1,21 @@
+label,technique,name,email,age,gpa,expectedStatus,expectedField
+N1 name 1 char (below min),BVA,"A",auto,20,3.2,400,name
+N2 name 2 chars (min),BVA,"Al",auto,20,3.2,201,
+N3 name 50 chars (max),BVA,LEN:50,auto,20,3.2,201,
+N4 name 51 chars (above max),BVA,LEN:51,auto,20,3.2,400,name
+N5 name only spaces,EP invalid,"   ",auto,20,3.2,400,name
+N6 name missing,EP invalid,null,auto,20,3.2,400,name
+E1 email valid,EP valid,"Mona Adel",auto,20,3.2,201,
+E2 email without @,EP invalid,"Mona Adel","mona.uni.edu",20,3.2,400,email
+E3 email empty,EP invalid,"Mona Adel","",20,3.2,400,email
+A1 age 15 (below min),BVA,"Omar Ali",auto,15,3.2,400,age
+A2 age 16 (min),BVA,"Omar Ali",auto,16,3.2,201,
+A3 age 60 (max),BVA,"Omar Ali",auto,60,3.2,201,
+A4 age 61 (above max),BVA,"Omar Ali",auto,61,3.2,400,age
+A5 age as text,EP invalid,"Omar Ali",auto,"20",3.2,400,age
+A6 age with decimals,EP invalid,"Omar Ali",auto,20.5,3.2,400,age
+G1 gpa -0.01 (below min),BVA,"Sara Nabil",auto,21,-0.01,400,gpa
+G2 gpa 0.00 (min),BVA,"Sara Nabil",auto,21,0.00,201,
+G3 gpa 4.00 (max),BVA,"Sara Nabil",auto,21,4.00,201,
+G4 gpa 4.01 (above max),BVA,"Sara Nabil",auto,21,4.01,400,gpa
+G5 gpa as text,EP invalid,"Sara Nabil",auto,21,"3.5",400,gpa

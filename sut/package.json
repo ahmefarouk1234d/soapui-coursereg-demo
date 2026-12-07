@@ -1,0 +1,17 @@
+{
+  "name": "coursereg-sut",
+  "version": "1.0.0",
+  "description": "CourseReg API: system under test for the SoapUI demo (REST + SOAP)",
+  "main": "src/app.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "soap": "^1.14.2"
+  }
+}

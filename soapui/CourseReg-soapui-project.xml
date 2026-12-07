@@ -1,0 +1,949 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="c5611197-09cc-4db7-9857-357c8c77af0f" activeEnvironment="Default" name="CourseReg" resourceRoot="${projectDir}" soapui-version="5.10.1" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
+<con:description>SoapUI demo project for the CourseReg API (REST + SOAP). Start the SUT first: cd sut &amp;&amp; npm install &amp;&amp; npm start</con:description>
+<con:settings/>
+<con:interface xsi:type="con:RestService" id="f4a6c93a-4997-48a2-b571-8ffb30c88e1b" wadlVersion="http://wadl.dev.java.net/2009/02" name="CourseReg REST" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:settings/><con:definitionCache type="TEXT" rootPart=""/>
+<con:endpoints><con:endpoint>${#Project#baseUrl}</con:endpoint></con:endpoints>
+<con:resource name="Health" path="/api/health" id="34fd44a7-b81e-484e-bff5-29eabf316a73">
+  <con:settings/><con:parameters/>
+  <con:method name="Get health" id="19ba642e-f743-4047-8e85-2b471d146af8" method="GET">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="b784f295-0683-458a-b33f-09d8cd1c96a7" mediaType="application/json">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request></con:request>
+      <con:originalUri>http://localhost/api/health</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Reset" path="/api/reset" id="2f9ed769-df35-4c76-83ed-43719e871d60">
+  <con:settings/><con:parameters/>
+  <con:method name="Reset data" id="d8ad05d2-ee72-4335-b0b0-bc5cb693747f" method="POST">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="19108019-cac8-4183-84c6-603c9bd99c6e" mediaType="application/json" postQueryString="false">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request>{}</con:request>
+      <con:originalUri>http://localhost/api/reset</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Courses" path="/api/courses" id="db09c1fb-a7c7-467f-91de-867be9529972">
+  <con:settings/><con:parameters/>
+  <con:method name="List courses" id="c417a331-99e8-455f-b4ad-b0f1495e6a1d" method="GET">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="0f98fbf9-7c08-4b94-9459-8dbf3bd33135" mediaType="application/json">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request></con:request>
+      <con:originalUri>http://localhost/api/courses</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Students" path="/api/students" id="073fb3d4-2cfa-4571-a953-1f96bfffeb87">
+  <con:settings/><con:parameters/>
+  <con:method name="Create student" id="e1a4cdf8-e074-40d5-b981-d1656fea8c17" method="POST">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="978c9446-71cb-43c7-bd64-124478468ec4" mediaType="application/json" postQueryString="false">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request>{}</con:request>
+      <con:originalUri>http://localhost/api/students</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Student" path="/api/students/{id}" id="aeb446c3-25bc-4df6-bd16-3a352b61305c">
+  <con:settings/><con:parameters><con:parameter><con:name>id</con:name><con:value/><con:style>TEMPLATE</con:style><con:default/><con:description xsi:nil="true"/></con:parameter></con:parameters>
+  <con:method name="Get student" id="95bea6cf-064b-43ed-b0c2-d7ce38081ed5" method="GET">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="4fe88458-1c12-4a8b-a3a1-b020f40bca6d" mediaType="application/json">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request></con:request>
+      <con:originalUri>http://localhost/api/students/{id}</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Registrations" path="/api/registrations" id="fd51f10f-aac6-4820-9e4c-dd43fe84ef52">
+  <con:settings/><con:parameters/>
+  <con:method name="Create registration" id="43aff25c-522d-4d62-a8cb-080c995c7b1e" method="POST">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="ac712dee-9396-4d95-9492-e8b61ea6bcf1" mediaType="application/json" postQueryString="false">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request>{}</con:request>
+      <con:originalUri>http://localhost/api/registrations</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Registration" path="/api/registrations/{id}" id="d6e9b032-b1ab-422b-9638-a663677554d8">
+  <con:settings/><con:parameters><con:parameter><con:name>id</con:name><con:value/><con:style>TEMPLATE</con:style><con:default/><con:description xsi:nil="true"/></con:parameter></con:parameters>
+  <con:method name="Get registration" id="557cc151-91f6-4255-92c0-6bf9138e287d" method="GET">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="d5a512a9-b6d4-435c-8fc0-d6d96b95efcf" mediaType="application/json">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request></con:request>
+      <con:originalUri>http://localhost/api/registrations/{id}</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+    </con:request>
+  </con:method>
+</con:resource><con:resource name="Registration event" path="/api/registrations/{id}/{event}" id="f0ce7a7e-05e6-4c5c-adf3-4b6153e2da96">
+  <con:settings/><con:parameters><con:parameter><con:name>id</con:name><con:value/><con:style>TEMPLATE</con:style><con:default/><con:description xsi:nil="true"/></con:parameter><con:parameter><con:name>event</con:name><con:value/><con:style>TEMPLATE</con:style><con:default/><con:description xsi:nil="true"/></con:parameter></con:parameters>
+  <con:method name="Send event" id="78f8c788-59e1-47dc-b63d-89a59b8e625d" method="POST">
+    <con:settings/><con:parameters/>
+    <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation>
+    <con:representation type="RESPONSE"><con:mediaType>application/json</con:mediaType><con:status>200 201</con:status><con:params/></con:representation>
+    <con:representation type="FAULT"><con:mediaType>application/json</con:mediaType><con:status>400 404 409 422</con:status><con:params/></con:representation>
+    <con:request name="Example" id="7ae81036-2573-4e8e-8443-c4bd824a4491" mediaType="application/json" postQueryString="false">
+      <con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request>{}</con:request>
+      <con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+    </con:request>
+  </con:method>
+</con:resource>
+</con:interface>
+<con:interface xsi:type="con:WsdlInterface" id="e0c8a2f3-88c7-496a-a584-c8eaa467ad1e" wsaVersion="NONE" name="FeeBinding" type="wsdl" bindingName="{http://coursereg.demo/fees}FeeBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:3000/soap/fees?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:settings/>
+<con:definitionCache type="TEXT" rootPart="http://localhost:3000/soap/fees?wsdl"><con:part><con:url>http://localhost:3000/soap/fees?wsdl</con:url><con:content><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="FeeService"
+             targetNamespace="http://coursereg.demo/fees"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://coursereg.demo/fees"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://coursereg.demo/fees" elementFormDefault="qualified">
+      <xsd:element name="CalculateFeeRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="creditHours" type="xsd:int"/>
+            <xsd:element name="international" type="xsd:boolean"/>
+            <xsd:element name="scholarshipPercent" type="xsd:int" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CalculateFeeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ratePerCredit" type="xsd:int"/>
+            <xsd:element name="tuition" type="xsd:int"/>
+            <xsd:element name="discount" type="xsd:int"/>
+            <xsd:element name="registrationFee" type="xsd:int"/>
+            <xsd:element name="totalFee" type="xsd:int"/>
+            <xsd:element name="currency" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="CalculateFeeInput">
+    <part name="parameters" element="tns:CalculateFeeRequest"/>
+  </message>
+  <message name="CalculateFeeOutput">
+    <part name="parameters" element="tns:CalculateFeeResponse"/>
+  </message>
+
+  <portType name="FeePortType">
+    <operation name="CalculateFee">
+      <input message="tns:CalculateFeeInput"/>
+      <output message="tns:CalculateFeeOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="FeeBinding" type="tns:FeePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CalculateFee">
+      <soap:operation soapAction="http://coursereg.demo/fees/CalculateFee"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="FeeService">
+    <port name="FeePort" binding="tns:FeeBinding">
+      <soap:address location="http://localhost:3000/soap/fees"/>
+    </port>
+  </service>
+</definitions>
+]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache>
+<con:endpoints><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint></con:endpoints>
+<con:operation id="8c7e2ee3-b9f7-4e05-a974-f58c04696fa0" isOneWay="false" action="http://coursereg.demo/fees/CalculateFee" name="CalculateFee" bindingOperationName="CalculateFee" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional">
+  <con:settings/>
+  <con:call id="7e5a15d4-94bd-41a2-9a49-cd7d68593341" name="Example">
+    <con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+    <con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>12</fee:creditHours>
+         <fee:international>false</fee:international>
+         <fee:scholarshipPercent>25</fee:scholarshipPercent>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+  </con:call>
+</con:operation>
+</con:interface>
+<con:testSuite id="e678a8a7-4783-4938-9642-7b31ef679515" name="1 - Student validation (EP + BVA, data-driven)"><con:description>Input validation of POST /api/students.</con:description><con:settings/><con:runType>SEQUENTIAL</con:runType>
+<con:testCase id="a1c4e2b2-1ffc-4728-ab50-5aa78c46e6e5" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Create student - 20 rows from CSV" searchProperties="true">
+<con:description>Equivalence partitions and boundary values for name, email, age and GPA. Data: data/student-validation.csv</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="5dbf9111-f225-4e79-bc51-f37e6d8b68ba">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="410e6a22-bb04-434d-b81e-978e945b7a89" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="49db1995-7684-4d97-ae8c-503b7fb30b87" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="groovy" name="Load CSV" id="31f79b42-adac-4de8-bb2e-aa9233782a3f"><con:settings/><con:config><script><![CDATA[// DATA SOURCE
+// SoapUI open source has no DataSource test step (that is a ReadyAPI feature),
+// so this script reads the CSV file and keeps the rows in the test-case context.
+// FileUtils (Apache commons-io ships with SoapUI) works on every Java version.
+def dataFile = org.apache.commons.io.FileUtils.getFile(context.expand('${projectDir}'), 'data', 'student-validation.csv')
+def lines = dataFile.readLines('UTF-8').findAll { it.trim() }
+def header = lines[0].split(',', -1)*.trim()
+context.rows = lines.drop(1).collect { line ->
+    def cells = line.split(',', -1)*.trim()
+    [header, cells].transpose().collectEntries { it }
+}
+context.rowIndex = 0
+log.info "Loaded ${context.rows.size()} rows from ${dataFile.name}"
+]]></script></con:config></con:testStep><con:testStep type="groovy" name="Set row" id="7ebf7613-734a-4ff6-9113-6b60e6d57461"><con:settings/><con:config><script><![CDATA[// Turn the current CSV row into a JSON request body and the expected result.
+// CSV cells hold JSON values, plus three shortcuts:
+//   auto   -> a unique valid email (studentN@uni.edu)
+//   LEN:n  -> a name that is exactly n characters long
+//   null   -> leave the field out of the request
+def row = context.rows[context.rowIndex]
+def n = context.rowIndex + 1
+def tc = testRunner.testCase
+
+def name = row.name
+if (name.startsWith('LEN:')) name = '"' + ('A' * (name.substring(4) as int)) + '"'
+def email = (row.email == 'auto') ? "\"student${n}@uni.edu\"" : row.email
+
+def fields = []
+if (name != 'null') fields << "\"name\": ${name}"
+fields << "\"email\": ${email}"
+fields << "\"age\": ${row.age}"
+fields << "\"gpa\": ${row.gpa}"
+
+tc.setPropertyValue('requestBody', '{' + fields.join(', ') + '}')
+tc.setPropertyValue('expectedStatus', row.expectedStatus)
+tc.setPropertyValue('expectedField', row.expectedField)
+tc.setPropertyValue('rowLabel', row.label)
+log.info "Row ${n}: ${row.label} (${row.technique}) -> expect HTTP ${row.expectedStatus}"
+]]></script></con:config></con:testStep><con:testStep type="restrequest" name="POST student" id="568ab064-a8e4-434c-81c6-7dd9b4b4fa16">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="POST student" id="3810dd2b-b6ad-4409-944a-db0bddd59eff" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[${#TestCase#requestBody}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="GroovyScriptAssertion" id="94273633-74fd-4688-9e1e-547d9b5ddc5f" name="Status and error field match the CSV row"><con:configuration><scriptText><![CDATA[// Compare the real response with the expected values from the CSV row.
+def label = context.expand('${#TestCase#rowLabel}')
+def expectedStatus = context.expand('${#TestCase#expectedStatus}')
+def expectedField = context.expand('${#TestCase#expectedField}')
+def actualStatus = messageExchange.responseStatusCode as String
+def body = messageExchange.responseContent
+
+assert actualStatus == expectedStatus : "[${label}] expected HTTP ${expectedStatus} but got ${actualStatus}: ${body}"
+if (expectedField) {
+    def json = new groovy.json.JsonSlurper().parseText(body)
+    assert json.field == expectedField : "[${label}] expected the error to be on '${expectedField}' but it was on '${json.field}'"
+}
+]]></scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="groovy" name="Next row" id="805a28f0-8d5d-4e29-b3b0-3c18f67e2cb7"><con:settings/><con:config><script><![CDATA[// DATA SOURCE LOOP
+// Move to the next CSV row and jump back to "Set row" until every row has run.
+context.rowIndex++
+if (context.rowIndex < context.rows.size()) {
+    testRunner.gotoStepByName('Set row')
+} else {
+    log.info "Finished all ${context.rows.size()} rows"
+}
+]]></script></con:config></con:testStep>
+<con:properties><con:property><con:name>requestBody</con:name><con:value></con:value></con:property><con:property><con:name>expectedStatus</con:name><con:value></con:value></con:property><con:property><con:name>expectedField</con:name><con:value></con:value></con:property><con:property><con:name>rowLabel</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="42c517a2-cf12-4e20-9ada-508f7c70ebe8" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Duplicate email is rejected" searchProperties="true">
+<con:description>Emails are unique, ignoring upper/lower case.</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="a6540c3e-0508-4f7e-9efe-493e4469cc66">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="c19834ee-2624-4c4d-8623-5bcfda79374b" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="3eb66afe-bdd5-467d-9808-33b3216fc915" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create first student" id="b631ae43-e481-45cb-8f4f-0e8ed8ae3e55">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create first student" id="b7b3b53d-b198-43d8-a542-8c2905adc4f7" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Hana Said",
+  "email": "hana@uni.edu",
+  "age": 20,
+  "gpa": 3.1,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="aa7a3eee-15e5-412b-a634-bd790a9e147b" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create same email again" id="2af96312-22fd-4f14-9947-ce6e40b18194">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create same email again" id="cacd5b4c-03fd-42cc-905b-bac1735a0616" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Hana S.",
+  "email": "HANA@uni.edu",
+  "age": 20,
+  "gpa": 2.4,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="b108f89d-326e-4755-b35d-d3a4541f88b2" name="HTTP status 409"><con:configuration><codes>409</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="34c800d6-2586-457b-9194-e0063a107238" name="$.error = EMAIL_TAKEN"><con:configuration><path>$.error</path><content>EMAIL_TAKEN</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep>
+<con:properties></con:properties><con:reportParameters/></con:testCase>
+<con:properties/><con:reportParameters/></con:testSuite><con:testSuite id="682be994-06f8-41d9-9f71-4ecf07cfa302" name="2 - Credit limit by GPA (BVA, data-driven)"><con:description>Boundary value analysis on the GPA partitions that decide the maximum credit hours.</con:description><con:settings/><con:runType>SEQUENTIAL</con:runType>
+<con:testCase id="70214cf3-50ec-4513-b868-daa780900d83" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Credit limit - 8 rows from CSV" searchProperties="true">
+<con:description>Spec: GPA &lt; 2.00 -&gt; 12 hours, 2.00-2.99 -&gt; 18, &gt;= 3.00 -&gt; 21. Data: data/credit-limit.csv</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="5fada365-2b7f-42ad-9a78-8771ccc35954">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="7078262a-7b2f-42dc-8f5b-c9ec9ab26b02" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="8dadeeea-2e1f-4edb-bc89-5fdceb87246b" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="groovy" name="Load CSV" id="53a71745-31b2-4b63-807f-922b3310a1e5"><con:settings/><con:config><script><![CDATA[// DATA SOURCE
+// SoapUI open source has no DataSource test step (that is a ReadyAPI feature),
+// so this script reads the CSV file and keeps the rows in the test-case context.
+// FileUtils (Apache commons-io ships with SoapUI) works on every Java version.
+def dataFile = org.apache.commons.io.FileUtils.getFile(context.expand('${projectDir}'), 'data', 'credit-limit.csv')
+def lines = dataFile.readLines('UTF-8').findAll { it.trim() }
+def header = lines[0].split(',', -1)*.trim()
+context.rows = lines.drop(1).collect { line ->
+    def cells = line.split(',', -1)*.trim()
+    [header, cells].transpose().collectEntries { it }
+}
+context.rowIndex = 0
+log.info "Loaded ${context.rows.size()} rows from ${dataFile.name}"
+]]></script></con:config></con:testStep><con:testStep type="groovy" name="Set row" id="acc1a406-66b3-4977-a29d-519cf4b1146a"><con:settings/><con:config><script><![CDATA[// Build a valid student whose GPA comes from the current CSV row.
+def row = context.rows[context.rowIndex]
+def n = context.rowIndex + 1
+def tc = testRunner.testCase
+tc.setPropertyValue('requestBody',
+    "{\"name\": \"GPA Tester\", \"email\": \"gpa${n}@uni.edu\", \"age\": 20, \"gpa\": ${row.gpa}}")
+tc.setPropertyValue('expectedLimit', row.expectedLimit)
+tc.setPropertyValue('rowLabel', row.label)
+log.info "Row ${n}: ${row.label} [${row.partition}] -> expect credit limit ${row.expectedLimit}"
+]]></script></con:config></con:testStep><con:testStep type="restrequest" name="POST student" id="f5b4a453-b37d-4be2-bd88-b0dee2f95990">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="POST student" id="5821d9a5-eb2f-4982-aef5-bd13ba0d599f" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[${#TestCase#requestBody}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="GroovyScriptAssertion" id="cb0a9f90-c732-4f80-8fbe-c7afb42eb046" name="creditLimit matches the specification"><con:configuration><scriptText><![CDATA[// The response must report the credit limit that the specification gives for this GPA.
+def label = context.expand('${#TestCase#rowLabel}')
+def expected = context.expand('${#TestCase#expectedLimit}') as int
+assert messageExchange.responseStatusCode == 201 : "[${label}] student was not created: ${messageExchange.responseContent}"
+def json = new groovy.json.JsonSlurper().parseText(messageExchange.responseContent)
+assert json.creditLimit == expected : "[${label}] expected credit limit ${expected} but got ${json.creditLimit}"
+]]></scriptText></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="groovy" name="Next row" id="44b48810-3042-4ed8-8e1d-e1738d345419"><con:settings/><con:config><script><![CDATA[// DATA SOURCE LOOP
+// Move to the next CSV row and jump back to "Set row" until every row has run.
+context.rowIndex++
+if (context.rowIndex < context.rows.size()) {
+    testRunner.gotoStepByName('Set row')
+} else {
+    log.info "Finished all ${context.rows.size()} rows"
+}
+]]></script></con:config></con:testStep>
+<con:properties><con:property><con:name>requestBody</con:name><con:value></con:value></con:property><con:property><con:name>expectedLimit</con:name><con:value></con:value></con:property><con:property><con:name>rowLabel</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase>
+<con:properties/><con:reportParameters/></con:testSuite><con:testSuite id="575e9bf6-2b4b-4259-b2ef-587abd6f763b" name="3 - Registration rules (decision table)"><con:description>One test case per column of the decision table for POST /api/registrations.</con:description><con:settings/><con:runType>SEQUENTIAL</con:runType>
+<con:testCase id="934b2279-bf22-4844-ba85-3d815a918201" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="R1 - Prerequisite not met -&gt; 422" searchProperties="true">
+<con:description>Rule R1: prerequisite missing. Other conditions do not matter.</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="fd211d45-c199-4d72-87eb-26188dc58682">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="844df873-f0c3-436e-9486-ac6b51f4124a" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="46101c50-dc3d-41cb-b278-72101652e1a5" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student (no completed courses)" id="049b0449-5ae1-4d13-b602-ead2a7ac786a">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student (no completed courses)" id="6e9c0985-adb3-4fcd-883c-82df89b4f7be" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Youssef Adel",
+  "email": "youssef@uni.edu",
+  "age": 20,
+  "gpa": 3.2,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="7450a352-9703-40d2-b0d6-511901b135fb" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentId" id="47f7b366-9ab2-4616-9f98-e073fb272d94">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student (no completed courses)</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Register CS201 (needs CS101)" id="0b227e1d-f4e8-43bc-aed4-19057ed19a92">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register CS201 (needs CS101)" id="49b36884-d4f6-4c0b-bebf-7e524c320999" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "CS201"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="3651f080-35ed-4675-9730-476b5276e2a6" name="HTTP status 422"><con:configuration><codes>422</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="ab2cfcad-fbb2-44f5-8a8b-a906a3a651db" name="$.error = PREREQUISITE_NOT_MET"><con:configuration><path>$.error</path><content>PREREQUISITE_NOT_MET</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="4c305961-7cde-4d78-8d47-6c65e5ccd6ed" name="$.prerequisite = CS101"><con:configuration><path>$.prerequisite</path><content>CS101</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentId</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="5b4ae498-046b-402b-8cae-28f3562a45e6" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="R2 - Credit limit exceeded -&gt; 422" searchProperties="true">
+<con:description>Rule R2: prerequisite met, but the new course would go over the credit limit.</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="c0457b3b-1940-46af-967b-af60878d1c83">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="e9a30052-da48-4cbd-87dd-32455be1b19b" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="051c10ab-0103-44d6-8392-1f54b98e35e3" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student (GPA 1.50, limit 12)" id="32aca92d-4e68-4818-811d-424b6f24c9d4">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student (GPA 1.50, limit 12)" id="30c6ce5d-cd61-4382-a0c8-d9014269541d" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Karim Fathy",
+  "email": "karim@uni.edu",
+  "age": 20,
+  "gpa": 1.5,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="2ba77bc4-640d-4f75-9437-a21d01de081b" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentId" id="0b8b2699-a4c5-4a1c-a820-c74da3355dd8">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student (GPA 1.50, limit 12)</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Register PR499 (6 credits)" id="3d6c6490-22db-495e-b22a-ffb109ad673b">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register PR499 (6 credits)" id="cc999df7-aa4e-4ee0-9728-9b76e2eee7b4" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "PR499"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="aa8a726b-4a1f-46ed-8805-798e9a273898" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Register MA101 (4 credits, total 10)" id="5b3f68fa-7872-4be3-b98e-1db9c85f658d">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register MA101 (4 credits, total 10)" id="8c961068-f796-4ceb-9257-e0e9e07dd491" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "MA101"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="bd86fd13-9f4c-4234-a903-3f0edf9e185b" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Register CS101 (3 credits, total 13)" id="839c9372-e408-47a9-8b0f-b41c243c8a80">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register CS101 (3 credits, total 13)" id="5a61e725-f9de-44b3-8ef0-aa21591b1bc5" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "CS101"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="932751ac-ad70-4b7e-b2f1-63c807a086f7" name="HTTP status 422"><con:configuration><codes>422</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="859b53c1-7ce3-4878-81ac-a185891af721" name="$.error = CREDIT_LIMIT_EXCEEDED"><con:configuration><path>$.error</path><content>CREDIT_LIMIT_EXCEEDED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="55a06219-a4d8-426e-8f7b-9a7d89e9c270" name="$.creditLimit = 12"><con:configuration><path>$.creditLimit</path><content>12</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentId</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="1ec2bff3-207b-4397-aa93-17ef06256e7d" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="R3 - All conditions met -&gt; PENDING" searchProperties="true">
+<con:description>Rule R3: prerequisite met, within limit, seat free.</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="cd431a58-1511-4e67-8a9e-7b24805d4bca">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="7a76988d-84a8-4399-8709-80b5a2437c86" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="38ba0aff-67c5-4d4a-b456-f74a663e2abd" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student" id="de806cb3-7312-4b31-8f78-c3d446be56e1">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student" id="7c522191-f6da-4517-99da-20a23f955703" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Laila Hassan",
+  "email": "laila@uni.edu",
+  "age": 20,
+  "gpa": 3.4,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="eb48ec33-afbe-43a0-a350-b67c7d431a14" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentId" id="f58b5df7-0fd3-4f5d-bd8a-4cb368aac422">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Register CS101" id="89d4af35-05a1-422a-a518-ceb5ead7b0b2">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register CS101" id="f49e0146-d243-44e9-89b6-864c52fc608a" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "CS101"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="a10829a0-ffd0-48db-a645-cf5f1b1f801a" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="5b5d8433-7dbb-408a-b536-99c9a5a7cbc3" name="$.status = PENDING"><con:configuration><path>$.status</path><content>PENDING</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="Response SLA Assertion" id="d07e41fc-2493-4090-9574-2f453e530287" name="Responds within 1000 ms"><con:configuration><SLA>1000</SLA></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentId</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="faf6eb80-e20e-40d6-b37d-c4a6ca75b44e" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="R4 - Course full -&gt; WAITLISTED" searchProperties="true">
+<con:description>Rule R4: prerequisite met, within limit, but no seat left.</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="04ff0c1e-9ca9-42b8-bc72-24d2dcce2c7d">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="54551d33-476b-40e5-80d0-11f8c70792b3" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="c2317d66-d5ab-4c12-bb12-a3167a476a43" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student A" id="6075f963-d9eb-4256-9e8b-962a8d08b367">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student A" id="237fe64a-b214-41f6-a5fa-6653c02ab220" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Nour Ahmed",
+  "email": "nour@uni.edu",
+  "age": 20,
+  "gpa": 3.5,
+  "completedCourses": ["CS101", "CS201"]
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="3e9316f6-5987-48d5-b898-320559831d0c" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentA" id="4fabf841-4031-43ad-90b8-d4dd985d87fc">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentA</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student A</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentA</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Create student B" id="a7327dc4-cc4b-49b0-9fec-a1d6d037bf30">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student B" id="7da3a2f5-6a3f-4b44-b03d-99b3601af5d8" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Tarek Samy",
+  "email": "tarek@uni.edu",
+  "age": 20,
+  "gpa": 3.5,
+  "completedCourses": ["CS101", "CS201"]
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="df83d8c5-d693-442e-a2f1-558cf50dfb3a" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentB" id="56a3fd10-008e-4b56-9607-62d73df628a1">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentB</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student B</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentB</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="A registers SE301 (capacity 1)" id="33111dec-6056-4fce-8a8e-edd36b363ae4">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="A registers SE301 (capacity 1)" id="2d2667fd-de1c-4c39-809f-cc150f7d5e9b" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentA},
+  "courseCode": "SE301"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="44f4c89e-bcf4-4e92-92eb-b29544ad3f44" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="2d1193da-adc1-4228-aa75-d4997cf0cd62" name="$.status = PENDING"><con:configuration><path>$.status</path><content>PENDING</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="B registers SE301" id="42454279-78a7-45b7-9d96-1b408c7a77aa">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="B registers SE301" id="e2c1816b-8535-4298-a9f9-9d2aa8fd1349" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentB},
+  "courseCode": "SE301"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="67f206af-3333-469e-829a-e271bc4b069f" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="13285c7b-65b4-425e-a108-96bf3cbd8e9d" name="$.status = WAITLISTED"><con:configuration><path>$.status</path><content>WAITLISTED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentA</con:name><con:value></con:value></con:property><con:property><con:name>studentB</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase>
+<con:properties/><con:reportParameters/></con:testSuite><con:testSuite id="78ef4734-5421-4c53-91ed-0356fddab988" name="4 - Registration lifecycle (state transitions)"><con:description>Valid and invalid transitions of the registration state diagram.</con:description><con:settings/><con:runType>SEQUENTIAL</con:runType>
+<con:testCase id="39760464-ce44-469a-95dc-35fc9acd3605" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Valid path: PENDING -&gt; APPROVED -&gt; DROPPED" searchProperties="true">
+<con:description></con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="ed7fc3f4-0a34-46ea-9203-452e34f36adb">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="d15dd444-58ce-4823-988e-65e9dcad2962" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="f6eeb177-84c0-4d91-a2cd-63b406b18f05" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student" id="34dbf127-c047-4096-a4ff-0cbbee2cb880">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student" id="63c67a98-ce81-4217-b01d-8ab1db85c88e" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Mariam Ezz",
+  "email": "mariam@uni.edu",
+  "age": 20,
+  "gpa": 3.0,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="57b52224-dd5e-4f3f-8368-511957756dc0" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentId" id="432f21ef-6f78-4691-8626-4720209676e4">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Register CS101" id="e381d107-25ce-474f-8b06-e40d6fca4f5b">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register CS101" id="18023d0a-d4be-44dc-af49-eb6a813c21e4" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "CS101"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="1c3686fb-bff6-4c17-9722-236599cc3a4e" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="497624e8-3662-48fe-84b0-e323604be09f" name="$.status = PENDING"><con:configuration><path>$.status</path><content>PENDING</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save regId" id="004fd2b3-e3ac-427d-b086-ca0ce5634c18">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>regId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Register CS101</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>regId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Approve" id="d23405f7-f973-41f6-b2fa-8ab93cb1ae46">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Approve" id="0d379024-79e5-4ea9-8c28-0e3b4ed50ff8" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="88b11714-b4a4-4b19-a125-c3ac26b83224" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="753a9924-eee2-400e-a5ec-fcddd72d9464" name="$.status = APPROVED"><con:configuration><path>$.status</path><content>APPROVED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regId}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="approve" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Drop" id="5b777477-582a-4280-9a62-bc142b2c9b0b">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Drop" id="365797bc-7aac-426e-bcf7-e3dbaac64934" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="f8da713a-bddb-4f92-acee-fa5337e0507d" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="d8098f1b-1bbc-458a-9db7-bb47e1bbe1fb" name="$.status = DROPPED"><con:configuration><path>$.status</path><content>DROPPED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regId}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="drop" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentId</con:name><con:value></con:value></con:property><con:property><con:name>regId</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="23b6fe61-7270-465d-aa25-4f4026b117fc" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Invalid: REJECTED cannot be approved" searchProperties="true">
+<con:description></con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="18d03d0b-5ebe-47cb-a023-3b47d4101f8e">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="86c83a04-e249-4fa5-9936-8a48bf70a8a0" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="5a5469a3-2b7e-4e80-9412-be7bcc3b5fa2" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student" id="d791315a-17e8-4e81-931b-8f4141edeeb8">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student" id="56c3d162-36c9-4a0b-b27a-d179702a08ab" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Ziad Omar",
+  "email": "ziad@uni.edu",
+  "age": 20,
+  "gpa": 2.5,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="5c439a48-7e37-4214-93cb-3af2681779eb" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentId" id="7ebeb297-3bfb-4f8b-b5bd-f993e4621766">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Register CS101" id="461cb0a2-d492-4d09-b78e-64d415f3a167">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register CS101" id="114cc9bd-30ae-4631-9b89-cca00ee9c095" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "CS101"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="0943e1ea-8291-4df1-962c-6222898cfd37" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save regId" id="087a2884-8442-4eb8-891b-5fa1ef0c00f0">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>regId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Register CS101</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>regId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Reject" id="2731062d-bcb4-4831-b86c-bee408137403">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reject" id="68e85996-f037-49a3-b282-611db6fadf5c" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="274f780d-322d-411a-8d57-561909a03950" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="fe27f5ba-88b7-434e-9a06-98fe64a31d4a" name="$.status = REJECTED"><con:configuration><path>$.status</path><content>REJECTED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regId}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="reject" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Approve after reject" id="eaa6c805-2bf9-4c02-b93b-146a4b73aaff">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Approve after reject" id="686963ef-c867-4b0c-93ac-83df51c78426" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="63c6bf0d-c062-4139-9618-4b0918d06e17" name="HTTP status 409"><con:configuration><codes>409</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="354b96f1-03a9-444c-b5f2-617298e6879c" name="$.error = INVALID_TRANSITION"><con:configuration><path>$.error</path><content>INVALID_TRANSITION</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regId}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="approve" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentId</con:name><con:value></con:value></con:property><con:property><con:name>regId</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="73c0b27f-0dcf-4076-b68d-609b8b9b3563" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Waitlist promotion when a seat frees up" searchProperties="true">
+<con:description></con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="978d59cd-aa48-4fee-a8d9-3bec042b3858">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="c50b419e-51ce-40c3-ae1e-6a98df3d5b5d" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="0ed2eacc-1663-40a0-b68f-98f658260283" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student A" id="3cfd60a0-b371-49d5-bb1a-059a671fdae6">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student A" id="0cefa392-55e7-470c-a37e-b81d480ea306" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Nour Ahmed",
+  "email": "nour@uni.edu",
+  "age": 20,
+  "gpa": 3.5,
+  "completedCourses": ["CS101", "CS201"]
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="6fb357c8-b9ef-445c-91af-54250d111f82" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentA" id="0f727787-2631-4f11-be6a-4c44cdc7da32">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentA</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student A</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentA</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Create student B" id="66cc80e7-90f2-478c-a2e2-67c983227ba2">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student B" id="339043ee-6e39-4701-85e2-99ff566e8374" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Tarek Samy",
+  "email": "tarek@uni.edu",
+  "age": 20,
+  "gpa": 3.5,
+  "completedCourses": ["CS101", "CS201"]
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="5a61d383-3535-4bd7-8876-8c1d8596778b" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentB" id="23d8abb8-5f9c-4570-9808-f99a059abcfb">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentB</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student B</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentB</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="A registers SE301" id="b3bb6add-0087-4a32-b593-7921081e754e">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="A registers SE301" id="dd7e5f4f-2fd6-4690-9814-e5572ebaadc8" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentA},
+  "courseCode": "SE301"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="3cb569f7-7138-4840-ad25-01e75a31d94e" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="ddcb20a4-6886-45a5-b2cf-2e8d8228ea6d" name="$.status = PENDING"><con:configuration><path>$.status</path><content>PENDING</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save regA" id="e70d58bc-c9a6-47d8-a8ed-99d587238dea">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>regA</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>A registers SE301</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>regA</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="B registers SE301" id="9123f28c-4299-4844-96b6-3faba8823beb">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="B registers SE301" id="9673b7a0-df44-440d-b58a-765c0c5bd414" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentB},
+  "courseCode": "SE301"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="015628f8-23f6-4034-a3df-1d1ef96aadea" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="ab7f1316-aa08-43d8-aef3-e480723ee746" name="$.status = WAITLISTED"><con:configuration><path>$.status</path><content>WAITLISTED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save regB" id="4e8567c2-d2c2-4896-a0c7-eefc14691b33">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>regB</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>B registers SE301</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>regB</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="A drops" id="869b50e9-e27c-4494-a70a-2a1772a9512b">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="A drops" id="e8e9686e-1ed8-4e8f-b8eb-8e2c072d278c" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="b2724cc2-2e3e-4f4d-8759-4579e1a728a2" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="1cb309c4-11c7-4d87-b59a-67d92343ec53" name="$.status = DROPPED"><con:configuration><path>$.status</path><content>DROPPED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regA}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="drop" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Check B&#x27;s registration" id="b0ef0064-6565-4d71-83f6-e91e8e2180ad">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}" methodName="Get registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Check B&#x27;s registration" id="d603933a-6be1-4cc5-8457-7220a55c0fc1" mediaType="application/json">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="d6ff1d37-a645-4aa5-9b77-44975af98e81" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="0f9184ec-95e2-4e00-bb97-3a870a129d22" name="B moved up to PENDING"><con:configuration><path>$.status</path><content>PENDING</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regB}" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentA</con:name><con:value></con:value></con:property><con:property><con:name>studentB</con:name><con:value></con:value></con:property><con:property><con:name>regA</con:name><con:value></con:value></con:property><con:property><con:name>regB</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase><con:testCase id="9842ffd2-6e25-4990-8c8a-27553f499d10" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Invalid: DROPPED is a final state" searchProperties="true">
+<con:description>DROPPED has no outgoing transitions in the state diagram.</con:description><con:settings/>
+<con:testStep type="restrequest" name="Reset data" id="ebffc002-3c49-4d2e-9898-a60078de7793">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/reset" methodName="Reset data" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Reset data" id="fe11f3f1-4a38-4104-9927-d8dfdd2fd899" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/reset</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="8adde8fc-d90f-4a44-919f-1da5625df76a" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Create student" id="db515b68-bf9f-4e85-8918-26738a9c8e5f">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/students" methodName="Create student" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Create student" id="70051c5f-1139-4b66-b588-ef46e98395c9" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "name": "Salma Reda",
+  "email": "salma@uni.edu",
+  "age": 20,
+  "gpa": 3.3,
+  "completedCourses": []
+}]]></con:request>
+<con:originalUri>http://localhost/api/students</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="8111b708-12a5-48a9-a37a-5f9aff1af563" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save studentId" id="7376f0dc-965e-4a5f-a06a-5abab426b507">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>studentId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Create student</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>studentId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Register CS101" id="2f25ae8e-3313-4972-b3d4-75a641560e7f">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations" methodName="Create registration" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Register CS101" id="5770752f-ec42-48fd-8430-fb8e392d38c2" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[{
+  "studentId": ${#TestCase#studentId},
+  "courseCode": "CS101"
+}]]></con:request>
+<con:originalUri>http://localhost/api/registrations</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="4110a8e2-d738-427a-9f44-baf48327fbbb" name="HTTP status 201"><con:configuration><codes>201</codes></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters/>
+</con:restRequest></con:config></con:testStep><con:testStep type="transfer" name="Save regId" id="c7f817fd-0480-4bfd-9615-1bc8303f91ce">
+<con:settings/>
+<con:config xsi:type="con:PropertyTransfersStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:transfers setNullOnMissingSource="true" transferTextContent="true" failOnError="true" ignoreEmpty="false" transferToAll="false" entitize="false" transferChildNodes="false">
+<con:name>regId</con:name><con:sourceType>Response</con:sourceType><con:sourceStep>Register CS101</con:sourceStep>
+<con:sourcePath>$.id</con:sourcePath><con:targetType>regId</con:targetType><con:targetStep>#TestCase#</con:targetStep>
+<con:upgraded>true</con:upgraded><con:type>JSONPATH</con:type><con:targetTransferType>XPATH</con:targetTransferType>
+</con:transfers></con:config></con:testStep><con:testStep type="restrequest" name="Drop" id="f8a94dc2-c02e-404f-9b04-48e3d67a050d">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Drop" id="7548a207-0a86-4ab9-b993-140a40f3e233" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="17b2ce5d-87b8-42ec-bea0-919e0800301d" name="HTTP status 200"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="0c0491d9-d69b-4675-9ac3-7ca1b2e58590" name="$.status = DROPPED"><con:configuration><path>$.status</path><content>DROPPED</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regId}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="drop" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep><con:testStep type="restrequest" name="Approve after drop" id="f914ae53-7332-41af-9435-d5a914ec2810">
+<con:settings/>
+<con:config service="CourseReg REST" resourcePath="/api/registrations/{id}/{event}" methodName="Send event" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:restRequest name="Approve after drop" id="cd6954b6-23eb-4462-a505-6f74e68f7a96" mediaType="application/json" postQueryString="false">
+<con:settings/><con:endpoint>${#Project#baseUrl}</con:endpoint><con:request><![CDATA[]]></con:request>
+<con:originalUri>http://localhost/api/registrations/{id}/{event}</con:originalUri><con:assertion type="Valid HTTP Status Codes" id="20a06655-57d3-4695-b807-f687bfa5c224" name="HTTP status 409"><con:configuration><codes>409</codes></con:configuration></con:assertion><con:assertion type="JsonPath Match" id="4718537f-364c-43fe-9902-5ec99c6e4e83" name="$.error = INVALID_TRANSITION"><con:configuration><path>$.error</path><content>INVALID_TRANSITION</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:parameters><entry key="id" value="${#TestCase#regId}" xmlns="http://eviware.com/soapui/config"/><entry key="event" value="approve" xmlns="http://eviware.com/soapui/config"/></con:parameters>
+</con:restRequest></con:config></con:testStep>
+<con:properties><con:property><con:name>studentId</con:name><con:value></con:value></con:property><con:property><con:name>regId</con:name><con:value></con:value></con:property></con:properties><con:reportParameters/></con:testCase>
+<con:properties/><con:reportParameters/></con:testSuite><con:testSuite id="53703a5c-4463-4031-88dc-d432631d05e9" name="5 - SOAP fee service (WSDL)"><con:description>CalculateFee operation of the FeeService WSDL.</con:description><con:settings/><con:runType>SEQUENTIAL</con:runType>
+<con:testCase id="399df455-e358-4182-b903-325c1524f707" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Valid fee calculations" searchProperties="true">
+<con:description>XPath on the SOAP response and schema compliance against the WSDL.</con:description><con:settings/>
+<con:testStep type="request" name="12 credits, local, 25% scholarship" id="73367bee-0b27-4803-bfb3-3116b795b56c">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="12 credits, local, 25% scholarship" id="1caef226-bb46-4871-8738-4473b3bf97c6" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>12</fee:creditHours>
+         <fee:international>false</fee:international>
+         <fee:scholarshipPercent>25</fee:scholarshipPercent>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="9b6770f1-50b4-49ed-b85a-e1d66db8fbd4" name="Is a SOAP response"/><con:assertion type="Schema Compliance" id="47816732-5c68-441a-a06b-0788c6d332d7" name="Matches the WSDL schema"><con:configuration/></con:assertion><con:assertion type="SOAP Fault Assertion" id="9657cfa6-5fed-4553-a660-35ed3cbed317" name="Not a SOAP Fault"/><con:assertion type="XPath Match" id="2800e7a3-f9a7-4363-8884-808bc0828221" name="tuition = 18000"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:tuition</path><content>18000</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="XPath Match" id="24297ef4-318e-451c-abea-7eee0ed3f488" name="discount = 4500"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:discount</path><content>4500</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="XPath Match" id="2103a983-a0af-4f5c-9d35-8bb7a3e5aa4f" name="totalFee = 14000"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:totalFee</path><content>14000</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep><con:testStep type="request" name="21 credits, international, no scholarship" id="097edabb-e5e2-4b72-b3d5-b5f6f593fd9e">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="21 credits, international, no scholarship" id="ff18231f-acf6-4912-b42b-f7c6ce1f9e87" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>21</fee:creditHours>
+         <fee:international>true</fee:international>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Response" id="b3e2ff44-5889-4afc-83bf-d9162e0cfed9" name="Is a SOAP response"/><con:assertion type="SOAP Fault Assertion" id="989a6c2a-7e57-4949-805a-3a938821cbd0" name="Not a SOAP Fault"/><con:assertion type="XPath Match" id="11304b5e-4b95-4a3e-a74a-de6afcd49798" name="ratePerCredit = 2500"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:ratePerCredit</path><content>2500</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:assertion type="XPath Match" id="cf2b516f-518d-4ba7-8932-8e4873ad1c97" name="totalFee = 53000"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:totalFee</path><content>53000</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep>
+<con:properties></con:properties><con:reportParameters/></con:testCase><con:testCase id="452dde1c-c217-4461-9bb0-134bf68f09af" failOnError="false" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Boundaries and SOAP faults" searchProperties="true">
+<con:description>BVA on creditHours (1-21) and scholarshipPercent (0-100).</con:description><con:settings/>
+<con:testStep type="request" name="creditHours 0 (below min)" id="90c45966-43bf-4239-b3b1-00d82cfef27d">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="creditHours 0 (below min)" id="863e9fb7-3724-4ad5-bedc-e87b1f5bc833" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>0</fee:creditHours>
+         <fee:international>false</fee:international>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="Not SOAP Fault Assertion" id="3f099dbe-3120-4a06-9ca6-b1f7c88f163b" name="Is a SOAP Fault"/><con:assertion type="Simple Contains" id="196f342d-6a68-415f-8c1c-289ae5938989" name="Contains InvalidCreditHours"><con:configuration><token>InvalidCreditHours</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep><con:testStep type="request" name="creditHours 1 (min)" id="58f74343-5d15-4a9b-9088-b622f047244b">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="creditHours 1 (min)" id="dad95b17-7ab2-4700-bc65-a1d781cd16da" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>1</fee:creditHours>
+         <fee:international>false</fee:international>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Fault Assertion" id="e77cf24b-dbdb-46a8-8c1d-18b11c542225" name="Not a SOAP Fault"/><con:assertion type="XPath Match" id="92b6c078-9ec5-4d10-89cc-2d7cbccbfa2a" name="totalFee = 2000"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:totalFee</path><content>2000</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep><con:testStep type="request" name="creditHours 21 (max)" id="a7265cc0-67bc-4330-8f3d-701770d9432a">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="creditHours 21 (max)" id="fead4ec2-dfd3-4ae0-afc2-2e0a432ab039" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>21</fee:creditHours>
+         <fee:international>false</fee:international>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Fault Assertion" id="af793adf-1e3c-4d10-b99c-4fdb9ff7d048" name="Not a SOAP Fault"/><con:assertion type="XPath Match" id="e7b4faa5-f9f0-4a9a-946f-b3b4883fb7ba" name="totalFee = 32000"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:totalFee</path><content>32000</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep><con:testStep type="request" name="creditHours 22 (above max)" id="7ae8b715-e278-4d2d-8cea-1d1bb6c18a59">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="creditHours 22 (above max)" id="c46c0b69-4518-4065-b48a-411b045d82b0" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>22</fee:creditHours>
+         <fee:international>false</fee:international>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="Not SOAP Fault Assertion" id="701caf29-abae-440c-99b6-7b68fb31e503" name="Is a SOAP Fault"/><con:assertion type="Simple Contains" id="fa79776e-acd3-45cf-b7ec-e9f184120ba6" name="Contains InvalidCreditHours"><con:configuration><token>InvalidCreditHours</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep><con:testStep type="request" name="scholarship 100% (max)" id="9ad94552-07dc-4286-8e96-d5266fa86f05">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="scholarship 100% (max)" id="b1a1ce37-54b1-4542-aded-c77a023a2ded" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>10</fee:creditHours>
+         <fee:international>false</fee:international>
+         <fee:scholarshipPercent>100</fee:scholarshipPercent>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="SOAP Fault Assertion" id="596b19f5-36f5-4034-8ef3-c6240aeb5232" name="Not a SOAP Fault"/><con:assertion type="XPath Match" id="de644466-ac2e-4ab3-946d-0ef7803a9af5" name="totalFee = 500"><con:configuration><path>declare namespace ns=&#x27;http://coursereg.demo/fees&#x27;;
+//ns:CalculateFeeResponse/ns:totalFee</path><content>500</content><allowWildcards>false</allowWildcards><ignoreNamspaceDifferences>false</ignoreNamspaceDifferences><ignoreComments>false</ignoreComments></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep><con:testStep type="request" name="scholarship 101% (above max)" id="791ad4a1-56a8-4e9b-8ed6-a3075c3a51b3">
+<con:settings/>
+<con:config xsi:type="con:RequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<con:interface>FeeBinding</con:interface><con:operation>CalculateFee</con:operation>
+<con:request name="scholarship 101% (above max)" id="25fcbd37-47bd-4ece-9de0-dd9ea72fa45c" outgoingWss="" incomingWss="">
+<con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>${#Project#baseUrl}/soap/fees</con:endpoint>
+<con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:fee="http://coursereg.demo/fees">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <fee:CalculateFeeRequest>
+         <fee:creditHours>10</fee:creditHours>
+         <fee:international>false</fee:international>
+         <fee:scholarshipPercent>101</fee:scholarshipPercent>
+      </fee:CalculateFeeRequest>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:assertion type="Not SOAP Fault Assertion" id="dc74b909-8039-4269-967d-04e3dcb93916" name="Is a SOAP Fault"/><con:assertion type="Simple Contains" id="6840e2ac-7fe4-4b48-bfc4-e120fa8f033e" name="Contains InvalidScholarship"><con:configuration><token>InvalidScholarship</token><ignoreCase>false</ignoreCase><useRegEx>false</useRegEx></con:configuration></con:assertion><con:credentials><con:authType>No Authorization</con:authType></con:credentials><con:jmsConfig JMSDeliveryMode="PERSISTENT"/><con:jmsPropertyConfig/><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://coursereg.demo/fees/CalculateFee"/><con:wsrmConfig version="1.2"/>
+</con:request></con:config></con:testStep>
+<con:properties></con:properties><con:reportParameters/></con:testCase>
+<con:properties/><con:reportParameters/></con:testSuite>
+<con:properties><con:property><con:name>baseUrl</con:name><con:value>http://localhost:3000</con:value></con:property></con:properties>
+<con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/><con:sensitiveInformation/>
+</con:soapui-project>

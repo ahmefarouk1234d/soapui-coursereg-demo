@@ -1,0 +1,9 @@
+label,partition,gpa,expectedLimit
+C1 gpa 0.00 (min of probation),GPA below 2.00,0.00,12
+C2 gpa 1.99 (just below 2.00),GPA below 2.00,1.99,12
+C3 gpa 2.00 (on boundary),2.00 to 2.99,2.00,18
+C4 gpa 2.50 (middle),2.00 to 2.99,2.50,18
+C5 gpa 2.99 (just below 3.00),2.00 to 2.99,2.99,18
+C6 gpa 3.00 (on boundary),3.00 and above,3.00,21
+C7 gpa 3.01 (just above 3.00),3.00 and above,3.01,21
+C8 gpa 4.00 (max),3.00 and above,4.00,21

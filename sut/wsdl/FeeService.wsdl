@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="FeeService"
+             targetNamespace="http://coursereg.demo/fees"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://coursereg.demo/fees"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://coursereg.demo/fees" elementFormDefault="qualified">
+      <xsd:element name="CalculateFeeRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="creditHours" type="xsd:int"/>
+            <xsd:element name="international" type="xsd:boolean"/>
+            <xsd:element name="scholarshipPercent" type="xsd:int" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CalculateFeeResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="ratePerCredit" type="xsd:int"/>
+            <xsd:element name="tuition" type="xsd:int"/>
+            <xsd:element name="discount" type="xsd:int"/>
+            <xsd:element name="registrationFee" type="xsd:int"/>
+            <xsd:element name="totalFee" type="xsd:int"/>
+            <xsd:element name="currency" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+
+  <message name="CalculateFeeInput">
+    <part name="parameters" element="tns:CalculateFeeRequest"/>
+  </message>
+  <message name="CalculateFeeOutput">
+    <part name="parameters" element="tns:CalculateFeeResponse"/>
+  </message>
+
+  <portType name="FeePortType">
+    <operation name="CalculateFee">
+      <input message="tns:CalculateFeeInput"/>
+      <output message="tns:CalculateFeeOutput"/>
+    </operation>
+  </portType>
+
+  <binding name="FeeBinding" type="tns:FeePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="CalculateFee">
+      <soap:operation soapAction="http://coursereg.demo/fees/CalculateFee"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="FeeService">
+    <port name="FeePort" binding="tns:FeeBinding">
+      <soap:address location="http://localhost:3000/soap/fees"/>
+    </port>
+  </service>
+</definitions>
