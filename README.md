@@ -9,7 +9,7 @@ The repository holds:
 - **Two planted defects:** the demo has real failures to find, read and fix.
 - **Scripts:** they run everything from the command line and turn the results into an HTML report.
 
-> **Team:** _Member 1_, _Member 2_, _Member 3_, _Member 4_ (add your names and IDs)
+> **Team:** Abdullah Emad (231006822), Hanin Maged Gamal (231014560), Mahmoud Ahmed Adel (231014373), Ahmed Farouk (231014395)
 
 ---
 
